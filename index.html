@@ -32,10 +32,22 @@
 @keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(.5) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(220deg)}}
 @media(prefers-reduced-motion:reduce){.new-year{animation:none}.newyear-spark{animation:none;display:none}}
 
+
+.newyear-banner{width:100%;min-height:43px;border:0;border-bottom:1px solid #c9a66b55;background:linear-gradient(90deg,#17140f,#302416,#17140f);color:#e6c58e;display:flex;align-items:center;justify-content:center;gap:13px;padding:10px 16px;font:700 10px 'DM Sans',sans-serif;letter-spacing:.15em;cursor:pointer;text-align:center;flex-wrap:wrap}
+.newyear-banner b{color:#f2d7a5;font-size:13px}
+.newyear-banner .celebrate-cta{color:#fff;font-size:9px;text-decoration:underline;text-underline-offset:4px}
+.newyear-banner:hover{background:linear-gradient(90deg,#211a11,#49351d,#211a11)}
+.new-year-mark{color:var(--gold);font-size:16px}
+.newyear-particle{position:fixed;z-index:100000;left:0;top:0;pointer-events:none;font-size:22px;will-change:transform,opacity;animation:newyearBurst 1.25s cubic-bezier(.12,.7,.2,1) forwards}
+@keyframes newyearBurst{0%{opacity:1;transform:translate(-50%,-50%) scale(.35) rotate(0)}65%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.35) rotate(var(--spin))}}
+@media(max-width:520px){.newyear-banner{gap:7px;font-size:8px;letter-spacing:.08em}.newyear-banner .celebrate-cta{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.newyear-particle{animation-duration:.01ms}}
+
 </style>
 </head>
 <body>
-<header class="wrap topbar"><div class="brand"><a class="brand-mark" href="#home" aria-label="Fari's Cuts home">F</a><button class="new-year" id="newYearButton" type="button" aria-label="Celebrate New Year 2027">✦ <span>2027</span> ✦</button><a href="#home">FARI'S CUTS</a></div><nav class="nav"><a href="#services">Services</a><a href="#about">À propos</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="#booking">Prendre rendez-vous ↗</a></header>
+<button class="newyear-banner" id="newYearButton" type="button"><span>VOTRE ADRESSE À N’DJAMENA</span><b>✦</b><span>BONNE ANNÉE 2027</span><b>✦</b><span class="celebrate-cta">CLIQUEZ POUR CÉLÉBRER</span></button>
+<header class="wrap topbar"><div class="brand"><a class="brand-mark" href="#home" aria-label="Fari's Cuts home">F</a><span class="new-year-mark" aria-hidden="true">✦</span><a href="#home">FARI'S CUTS</a></div><nav class="nav"><a href="#services">Services</a><a href="#about">À propos</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="#booking">Prendre rendez-vous ↗</a></header>
 <main>
 <section class="wrap hero" id="home"><div class="hero-copy"><div class="eyebrow">L'art de la coupe · N'Djamena, Tchad</div><h1>Votre style.<br><span>Notre signature.</span></h1><p>Une coupe nette, une finition soignée et une expérience pensée autour de vous. Entrez avec une idée. Repartez avec du caractère.</p><div class="actions"><a class="btn" href="#booking">Réserver une coupe ↗</a><a class="btn btn-outline" href="#services">Découvrir les services</a></div><div class="hero-note"><div><strong>Précision</strong>Chaque détail compte</div><div><strong>Confiance</strong>Votre style, votre identité</div></div></div><div class="hero-visual"><div class="portrait"></div><div class="visual-index">EST. FARI'S</div><div class="visual-label"><small>Le rendez-vous du style</small><strong>Sharp. Clean. Confident.</strong></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Nos prestations</div><h2 id="services">Le bon style,<br>sans compromis.</h2></div><p>Des essentiels du quotidien aux finitions les plus précises. Contactez-nous pour toute information sur nos prestations.</p></div><div class="services"><article class="service"><span class="service-num">01 / CLASSIC</span><h3>Coupe classique</h3><p>Une coupe propre et équilibrée, adaptée à votre visage et à votre style.</p></article><article class="service"><span class="service-num">02 / FADE</span><h3>Dégradé & fade</h3><p>Des transitions maîtrisées et des contours nets pour une finition précise.</p></article><article class="service"><span class="service-num">03 / BEARD</span><h3>Barbe & contours</h3><p>Taille, définition et entretien pour une allure soignée.</p></article></div></div></section>
@@ -51,22 +63,24 @@ const WHATSAPP_NUMBER = "235XXXXXXXX"; // Remplacer par le vrai numéro WhatsApp
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const newYearButton=document.getElementById('newYearButton');
-newYearButton.addEventListener('click',function(){
-  const symbols=['✦','✧','✨','★','🎉','🥳'];
-  const rect=this.getBoundingClientRect();
-  for(let i=0;i<34;i++){
-    const spark=document.createElement('span');
-    spark.className='newyear-spark';
-    spark.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    spark.style.left=(rect.left+rect.width/2)+'px';
-    spark.style.top=(rect.top+rect.height/2)+'px';
-    spark.style.setProperty('--dx',(Math.random()*300-150)+'px');
-    spark.style.setProperty('--dy',(Math.random()*-260+70)+'px');
-    document.body.appendChild(spark);
-    spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+newYearButton.addEventListener('click',function(event){
+  const x=event.clientX || window.innerWidth/2;
+  const y=event.clientY || 22;
+  const symbols=['✦','✧','✨','★','🎉','🥳','✺','❋'];
+  for(let i=0;i<56;i++){
+    const particle=document.createElement('span');
+    particle.className='newyear-particle';
+    particle.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    particle.style.left=x+'px'; particle.style.top=y+'px';
+    const angle=(Math.PI*2*i/56)+(Math.random()-.5)*.5;
+    const distance=90+Math.random()*210;
+    particle.style.setProperty('--dx',(Math.cos(angle)*distance)+'px');
+    particle.style.setProperty('--dy',(Math.sin(angle)*distance)+'px');
+    particle.style.setProperty('--spin',(Math.random()*520-260)+'deg');
+    document.body.appendChild(particle);
+    particle.addEventListener('animationend',()=>particle.remove(),{once:true});
   }
 });
-
 document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();if(WHATSAPP_NUMBER.includes('X')){alert("La réservation WhatsApp sera activée dès que le vrai numéro de Fari's Cuts sera ajouté.");return;}const d=new FormData(this);const msg="Bonjour Fari's Cuts ! Je souhaite réserver :%0A"+"Nom : "+encodeURIComponent(d.get('name'))+"%0ATéléphone : "+encodeURIComponent(d.get('phone'))+"%0APrestation : "+encodeURIComponent(d.get('service'))+"%0ADate : "+encodeURIComponent(d.get('date'))+"%0ACréneau : "+encodeURIComponent(d.get('time'));window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+msg,"_blank","noopener");});
 </script>
 </body></html>
