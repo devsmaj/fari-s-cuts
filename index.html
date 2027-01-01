@@ -111,7 +111,7 @@
 
 /* Floating WhatsApp contact shortcut with continuous, accessible motion. */
 .whatsapp-float{position:fixed;right:22px;bottom:24px;z-index:1000;display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid #25d366;background:#10251a;color:#25d366;border-radius:999px;box-shadow:0 8px 28px #0008;font:700 12px 'DM Sans',sans-serif;letter-spacing:.02em;animation:whatsappShake 2.4s ease-in-out infinite;transform-origin:70% 80%;transition:background .2s,color .2s,box-shadow .2s}
-.whatsapp-float svg{display:block;width:25px;height:25px;flex:none;color:#25d366}
+.whatsapp-float svg{display:block;width:27px;height:27px;flex:none;color:#fff;background:#25d366;border-radius:50%;padding:4px;box-sizing:border-box;filter:drop-shadow(0 2px 3px #0005)}
 .whatsapp-float:hover{background:#25d366;color:#07170d;box-shadow:0 10px 34px #25d36655}
 @keyframes whatsappShake{0%,82%,100%{transform:rotate(0)}84%{transform:rotate(-10deg)}86%{transform:rotate(10deg)}88%{transform:rotate(-8deg)}90%{transform:rotate(7deg)}92%{transform:rotate(-4deg)}94%{transform:rotate(0)}}
 @media(max-width:520px){.whatsapp-float{right:15px;bottom:84px;padding:11px 13px}.whatsapp-float span{font-size:11px}}
@@ -239,15 +239,11 @@ const FARI_GALLERY_DEFAULT=[
 {title:"Fresh cut · Studio finish",url:"https://images.unsplash.com/photo-1643837832861-ba85d3b046d9?auto=format&fit=crop&w=1400&q=85"}
 ]
 function fariGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function fariGallery(){const g=document.getElementById("galleryGrid");if(!g)return;const a=fariGet("fariGallery",FARI_GALLERY_DEFAULT);g.innerHTML="";a.forEach(x=>{const card=document.createElement("div");card.className="gallery-item";card.setAttribute("role","group");card.setAttribute("aria-label",x.title||"Barber haircut style");const photo=document.createElement("img");photo.className="gallery-photo";photo.src=x.url;photo.alt=x.title||"Barber haircut style";photo.loading="lazy";photo.decoding="async";photo.referrerPolicy="no-referrer";photo.onerror=function(){if(!this.dataset.fallback){this.dataset.fallback="1";this.src="https://images.unsplash.com/photo-1653875700329-a7c8aca94c95?auto=format&fit=crop&w=1400&q=85";}else{this.hidden=true;card.classList.add("gallery-image-failed");}};card.appendChild(photo);const caption=document.createElement("span");caption.className="gallery-caption";caption.textContent=x.title||"Haircut style";card.appendChild(caption);g.appendChild(card)})}
+function fariGallery(){const g=document.getElementById("galleryGrid");if(!g)return;const a=fariGet("fariGallery",FARI_GALLERY_DEFAULT);g.innerHTML="";a.forEach(x=>{const card=document.createElement("div");card.className="gallery-item";card.setAttribute("role","group");card.setAttribute("aria-label",x.title||"Barber haircut style");const photo=document.createElement("img");photo.className="gallery-photo";photo.src=x.url;photo.alt=x.title||"Barber haircut style";photo.loading="lazy";photo.decoding="async";photo.referrerPolicy="no-referrer";photo.dataset.fallbackIndex="0";photo.onerror=function(){const next=Number(this.dataset.fallbackIndex||0)+1;if(next<FARI_GALLERY_DEFAULT.length){this.dataset.fallbackIndex=String(next);this.src=FARI_GALLERY_DEFAULT[next].url;}else{this.hidden=true;card.classList.add("gallery-image-failed");}};card.appendChild(photo);const caption=document.createElement("span");caption.className="gallery-caption";caption.textContent=x.title||"Haircut style";card.appendChild(caption);g.appendChild(card)})}
 function fariPrices(){const p=fariGet("fariPrices",["—","—","—"]);document.querySelectorAll(".service").forEach((s,i)=>{let n=s.querySelector(".service-price");if(!n){n=document.createElement("span");n.className="service-price";s.appendChild(n)}n.textContent=p[i]&&p[i]!=="—"?"À partir de "+p[i]:"Tarif sur demande"})}
-if(localStorage.getItem("fariGalleryVersion")!=="4"){
- const saved=fariGet("fariGallery",null);
- const oldHosts=["baccet-2-zurren.s3.regru.cloud","aqmcopper.com","podlinski.net","lifestylebyps.com","tiki.vn","i.pinimg.com","tasreehat.com","elepod.gr"];
- if(!Array.isArray(saved)||saved.some(item=>oldHosts.some(host=>(item.url||"").includes(host)))){
-  localStorage.setItem("fariGallery",JSON.stringify(FARI_GALLERY_DEFAULT));
- }
- localStorage.setItem("fariGalleryVersion","4");
+if(localStorage.getItem("fariGalleryVersion")!=="5"){
+ localStorage.setItem("fariGallery",JSON.stringify(FARI_GALLERY_DEFAULT));
+ localStorage.setItem("fariGalleryVersion","5");
 }
 fariGallery();fariPrices();
 </script></body></html>
