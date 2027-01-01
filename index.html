@@ -91,23 +91,23 @@
 .service:nth-child(3){background-image:linear-gradient(0deg,#090908 0%,#090908b8 38%,#09090808 100%),url('https://images.unsplash.com/photo-1733995471058-3d6ff2013de3?auto=format&fit=crop&w=1400&q=85')}
 
 /* Reliable gallery rendering: actual image elements expose loading failures. */
-.gallery-item{isolation:isolate;background:#242019!important}
-.gallery-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#171614;object-position:center 32%;z-index:0;display:block}
+.gallery-item{isolation:isolate;background:#242019!important;min-height:220px}
+.gallery-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#171614;object-position:center 32%;z-index:0;display:block}
 .gallery-item:before{display:none!important}
 .gallery-caption{z-index:2}
 .gallery-image-failed{background:linear-gradient(145deg,#39332a,#171614)!important}
 .gallery-image-failed:before{content:"FARI’S CUTS";display:grid!important;place-items:center;position:absolute;inset:0;color:#c9a66b;font:600 18px 'Playfair Display';letter-spacing:.18em;opacity:.85}
 
-/* Language control: truly inline, borderless, visible globe with subtle motion. */
+/* Language control: inline text selector without a globe icon. */
 .topbar .language-wrap{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;position:relative;margin-left:auto}
 .topbar .language-toggle{appearance:none!important;-webkit-appearance:none!important;display:inline-flex!important;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:8px 5px!important;margin:0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--cream)!important;font:700 11px 'DM Sans',sans-serif;line-height:1;white-space:nowrap;cursor:pointer}
 .topbar .language-toggle:focus,.topbar .language-toggle:active{border:0!important;outline:0!important;box-shadow:none!important}
 .topbar .language-toggle:focus-visible{outline:1px solid var(--gold)!important;outline-offset:3px!important}
-.topbar .language-icon{display:inline-block!important;visibility:visible!important;opacity:1!important;width:18px!important;height:18px!important;min-width:18px;fill:none!important;stroke:var(--gold)!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),stroke .25s ease}
-.topbar .language-toggle:hover .language-icon{transform:rotate(35deg) scale(1.12);stroke:#f0d19b!important}
-.topbar .language-toggle[aria-expanded="true"] .language-icon{transform:rotate(90deg)}
+.topbar .language-icon{display:none!important}
+
+
 .topbar .language-toggle span{display:inline-block;vertical-align:middle}
-@media(prefers-reduced-motion:reduce){.topbar .language-icon{transition:none}.topbar .language-toggle:hover .language-icon{transform:none}}
+
 
 /* Floating WhatsApp contact shortcut with continuous, accessible motion. */
 .whatsapp-float{position:fixed;right:22px;bottom:24px;z-index:1000;display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid #25d366;background:#10251a;color:#25d366;border-radius:999px;box-shadow:0 8px 28px #0008;font:700 12px 'DM Sans',sans-serif;letter-spacing:.02em;animation:whatsappShake 2.4s ease-in-out infinite;transform-origin:70% 80%;transition:background .2s,color .2s,box-shadow .2s}
@@ -119,7 +119,7 @@
 </style>
 </head>
 <body>
-<header class="wrap topbar"><div class="brand"><a class="brand-mark" href="#home" aria-label="Fari's Cuts home">F</a><button class="new-year-mark" id="newYearButton" type="button" aria-label="Celebrate New Year 2027" title="Bonne année 2027">2027</button><a href="#home">FARI'S CUTS</a></div><nav class="nav"><a href="#services">Services</a><a href="#about">À propos</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav><div class="language-wrap"><button class="language-toggle" id="languageToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><span id="languageCurrent">FR</span><span aria-hidden="true">⌄</span></button><div class="language-menu" id="languageMenu" hidden><button type="button" data-lang="en">English · EN</button><button type="button" data-lang="fr">Français · FR</button><button type="button" data-lang="ar">العربية · AR</button></div></div><a class="nav-cta" href="#booking">Prendre rendez-vous ↗</a></header>
+<header class="wrap topbar"><div class="brand"><a class="brand-mark" href="#home" aria-label="Fari's Cuts home">F</a><button class="new-year-mark" id="newYearButton" type="button" aria-label="Celebrate New Year 2027" title="Bonne année 2027">2027</button><a href="#home">FARI'S CUTS</a></div><nav class="nav"><a href="#services">Services</a><a href="#about">À propos</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav><div class="language-wrap"><button class="language-toggle" id="languageToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language"><span id="languageCurrent">FR</span><span aria-hidden="true">⌄</span></button><div class="language-menu" id="languageMenu" hidden><button type="button" data-lang="en">English · EN</button><button type="button" data-lang="fr">Français · FR</button><button type="button" data-lang="ar">العربية · AR</button></div></div><a class="nav-cta" href="#booking">Prendre rendez-vous ↗</a></header>
 <main>
 <section class="wrap hero" id="home"><div class="hero-copy"><div class="eyebrow">L'art de la coupe · N'Djamena, Tchad</div><h1>Votre style.<br><span>Notre signature.</span></h1><p>Une coupe nette, une finition soignée et une expérience pensée autour de vous. Entrez avec une idée. Repartez avec du caractère.</p><div class="actions"><a class="btn" href="#booking">Réserver une coupe ↗</a><a class="btn btn-outline" href="#services">Découvrir les services</a></div><div class="hero-note"><div><strong>Précision</strong>Chaque détail compte</div><div><strong>Confiance</strong>Votre style, votre identité</div></div></div><div class="hero-visual"><div class="portrait"></div><div class="visual-index">EST. FARI'S</div><div class="visual-label"><small>Le rendez-vous du style</small><strong>Sharp. Clean. Confident.</strong></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Nos prestations</div><h2 id="services">Le bon style,<br>sans compromis.</h2></div><p>Des essentiels du quotidien aux finitions les plus précises. Contactez-nous pour toute information sur nos prestations.</p></div><div class="services"><article class="service"><span class="service-num">01 / CLASSIC</span><h3>Coupe classique</h3><p>Une coupe propre et équilibrée, adaptée à votre visage et à votre style.</p></article><article class="service"><span class="service-num">02 / FADE</span><h3>Dégradé & fade</h3><p>Des transitions maîtrisées et des contours nets pour une finition précise.</p></article><article class="service"><span class="service-num">03 / BEARD</span><h3>Barbe & contours</h3><p>Taille, définition et entretien pour une allure soignée.</p></article></div></div></section>
@@ -241,13 +241,13 @@ const FARI_GALLERY_DEFAULT=[
 function fariGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function fariGallery(){const g=document.getElementById("galleryGrid");if(!g)return;const a=fariGet("fariGallery",FARI_GALLERY_DEFAULT);g.innerHTML="";a.forEach(x=>{const card=document.createElement("div");card.className="gallery-item";card.setAttribute("role","group");card.setAttribute("aria-label",x.title||"Barber haircut style");const photo=document.createElement("img");photo.className="gallery-photo";photo.src=x.url;photo.alt=x.title||"Barber haircut style";photo.loading="lazy";photo.decoding="async";photo.referrerPolicy="no-referrer";photo.onerror=function(){if(!this.dataset.fallback){this.dataset.fallback="1";this.src="https://images.unsplash.com/photo-1653875700329-a7c8aca94c95?auto=format&fit=crop&w=1400&q=85";}else{this.hidden=true;card.classList.add("gallery-image-failed");}};card.appendChild(photo);const caption=document.createElement("span");caption.className="gallery-caption";caption.textContent=x.title||"Haircut style";card.appendChild(caption);g.appendChild(card)})}
 function fariPrices(){const p=fariGet("fariPrices",["—","—","—"]);document.querySelectorAll(".service").forEach((s,i)=>{let n=s.querySelector(".service-price");if(!n){n=document.createElement("span");n.className="service-price";s.appendChild(n)}n.textContent=p[i]&&p[i]!=="—"?"À partir de "+p[i]:"Tarif sur demande"})}
-if(localStorage.getItem("fariGalleryVersion")!=="3"){
+if(localStorage.getItem("fariGalleryVersion")!=="4"){
  const saved=fariGet("fariGallery",null);
  const oldHosts=["baccet-2-zurren.s3.regru.cloud","aqmcopper.com","podlinski.net","lifestylebyps.com","tiki.vn","i.pinimg.com","tasreehat.com","elepod.gr"];
  if(!Array.isArray(saved)||saved.some(item=>oldHosts.some(host=>(item.url||"").includes(host)))){
   localStorage.setItem("fariGallery",JSON.stringify(FARI_GALLERY_DEFAULT));
  }
- localStorage.setItem("fariGalleryVersion","3");
+ localStorage.setItem("fariGalleryVersion","4");
 }
 fariGallery();fariPrices();
 </script></body></html>
