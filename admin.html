@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Fari's Cuts · Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10100f;color:#f4efe5;font:14px Arial;padding:24px}.wrap{max-width:900px;margin:auto}.top,.tabs,.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.gold,a{color:#c9a66b}a{text-decoration:none}.panel{background:#1b1a17;border:1px solid #ffffff20;padding:20px;margin:18px 0}.notice{padding:14px;background:#392c19;border:1px solid #c9a66b;color:#f0dfc1;line-height:1.6;margin:20px 0}h1,h2{font-family:Georgia,serif}button{padding:11px 15px;background:#27231c;border:1px solid #c9a66b;color:#f4efe5;cursor:pointer}button.primary,.active{background:#c9a66b;color:#17140f;font-weight:bold}.hidden{display:none}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;color:#aaa49a;font-size:11px;margin-bottom:7px;text-transform:uppercase}input{width:100%;padding:12px;background:#10100f;border:1px solid #ffffff30;color:white}.items{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.item{padding:10px;border:1px solid #ffffff25;overflow-wrap:anywhere}.item img{width:100%;height:130px;object-fit:cover}.item button{margin:8px 5px 0 0}.status{color:#c9a66b;min-height:20px}@media(max-width:650px){.items{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
+</style></head><body><main class="wrap"><header class="top"><h1>FARI'S CUTS <span class="gold">ADMIN</span></h1><a href="./">← Voir le site</a></header>
+<div class="notice"><b>Limite importante :</b> cette version sauvegarde les changements dans le navigateur de cet appareil uniquement. Les autres visiteurs ne verront pas vos modifications. Une vraie administration multi-appareils nécessite une base de données et une connexion sécurisée.</div>
+<div class="tabs"><button class="active" id="galleryTab">Photos</button><button id="pricesTab">Prix</button></div>
+<section class="panel" id="galleryPanel"><h2>Gérer la galerie</h2><div class="form"><div><label for="title">Titre</label><input id="title" placeholder="Ex. Coupe classique"></div><div><label for="url">URL de l'image (HTTPS)</label><input id="url" placeholder="https://..."></div></div><div class="actions" style="justify-content:flex-start;margin-top:12px"><button class="primary" id="save">Ajouter la photo</button><button id="cancel" class="hidden">Annuler</button></div><p class="status" id="status"></p><div class="items" id="items"></div></section>
+<section class="panel hidden" id="pricesPanel"><h2>Tarifs des prestations</h2><div class="form"><div><label>Coupe classique</label><input id="p0" placeholder="Ex. 3 000 FCFA"></div><div><label>Dégradé & fade</label><input id="p1" placeholder="Ex. 4 000 FCFA"></div><div><label>Barbe & contours</label><input id="p2" placeholder="Ex. 2 000 FCFA"></div></div><p class="status" id="priceStatus"></p><button class="primary" id="savePrices">Enregistrer les prix</button></section>
+</main><script>
+const defaults=[
+{title:"Classic cut",url:"https://images.unsplash.com/photo-1686671805337-7d8aa64b965f?auto=format&fit=crop&w=1000&q=85"},
+{title:"Fresh fade",url:"https://images.unsplash.com/photo-1640301133857-c4bc5789c1bb?auto=format&fit=crop&w=1000&q=85"},
+{title:"Barber craft",url:"https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85"},
+{title:"Precision detail",url:"https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85"},
+{title:"Modern style",url:"https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1000&q=85"},
+{title:"Clean finish",url:"https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1000&q=85"},
+{title:"Sharp lines",url:"https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&w=1000&q=85"},
+{title:"Your next look",url:"https://images.unsplash.com/photo-1593702295094-aea8c528a5e2?auto=format&fit=crop&w=1000&q=85"},
+{title:"Barber studio",url:"https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=1000&q=85"}];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};let photos=get("fariGallery",defaults),edit=-1;
+const title=document.getElementById("title"),url=document.getElementById("url"),save=document.getElementById("save"),cancel=document.getElementById("cancel"),status=document.getElementById("status"),items=document.getElementById("items");
+function render(){items.innerHTML=photos.map((p,i)=>'<article class="item"><img src="'+p.url.replace(/"/g,"&quot;")+'" alt=""><b>'+p.title.replace(/[&<>"']/g,"")+'</b><br><button data-edit="'+i+'">Modifier</button><button data-del="'+i+'">Supprimer</button></article>').join("")}
+function reset(){edit=-1;title.value="";url.value="";save.textContent="Ajouter la photo";cancel.classList.add("hidden")}
+save.onclick=()=>{if(!title.value.trim()||!/^https:\/\//i.test(url.value.trim())){status.textContent="Ajoutez un titre et une URL HTTPS valide.";return}const item={title:title.value.trim(),url:url.value.trim()};if(edit<0)photos.push(item);else photos[edit]=item;localStorage.setItem("fariGallery",JSON.stringify(photos));status.textContent="Photo enregistrée sur cet appareil.";reset();render()};
+cancel.onclick=reset;
+items.onclick=e=>{if(e.target.dataset.edit!==undefined){edit=Number(e.target.dataset.edit);title.value=photos[edit].title;url.value=photos[edit].url;save.textContent="Enregistrer";cancel.classList.remove("hidden")}if(e.target.dataset.del!==undefined&&confirm("Supprimer cette photo ?")){photos.splice(Number(e.target.dataset.del),1);localStorage.setItem("fariGallery",JSON.stringify(photos));render();status.textContent="Photo supprimée."}};
+get("fariPrices",["","",""]).forEach((v,i)=>document.getElementById("p"+i).value=v==="—"?"":v);
+document.getElementById("savePrices").onclick=()=>{localStorage.setItem("fariPrices",JSON.stringify([0,1,2].map(i=>document.getElementById("p"+i).value.trim()||"—")));document.getElementById("priceStatus").textContent="Prix enregistrés sur cet appareil."};
+galleryTab.onclick=()=>{galleryPanel.classList.remove("hidden");pricesPanel.classList.add("hidden");galleryTab.classList.add("active");pricesTab.classList.remove("active")};
+pricesTab.onclick=()=>{pricesPanel.classList.remove("hidden");galleryPanel.classList.add("hidden");pricesTab.classList.add("active");galleryTab.classList.remove("active")};
+render();
+</script></body></html>
