@@ -44,17 +44,51 @@
 @media(max-width:520px){.newyear-banner{gap:7px;font-size:8px;letter-spacing:.08em}.newyear-banner .celebrate-cta{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.newyear-particle{animation-duration:.01ms}}
 
+
+/* Final responsive polish */
+.newyear-banner{display:none!important}
+.brand{gap:10px}
+.new-year-mark{appearance:none;border:0;background:transparent;padding:4px 2px;color:var(--gold);font:700 10px 'DM Sans',sans-serif;letter-spacing:.12em;cursor:pointer;position:relative}
+.new-year-mark:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(.45);transition:transform .2s}
+.new-year-mark:hover:after,.new-year-mark:focus-visible:after{transform:scaleX(1)}
+.language-toggle{display:inline-flex;align-items:center;gap:7px;border:0!important;outline:0;background:transparent;padding:9px 4px;color:var(--cream);cursor:pointer}
+.language-toggle:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.language-icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.language-menu{border:1px solid #c9a66b55}
+.hero-visual{height:clamp(340px,42vw,540px);min-height:340px;background-position:center 38%;background-size:cover}
+.about-art{min-height:330px;background-position:center 42%;background-size:cover}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gallery-item{height:auto!important;aspect-ratio:4/5;min-width:0;border-radius:2px;background-size:cover!important;background-position:center!important;transition:transform .3s ease,filter .3s ease}
+.gallery-item:hover{transform:translateY(-4px);filter:brightness(1.08)}
+.gallery-item:after{left:16px;bottom:15px;font-size:9px}
+.service{min-height:360px;background-position:center!important;background-size:cover!important}
+@media(max-width:800px){
+ .topbar{gap:14px}.brand{gap:8px}.language-wrap{margin-left:auto}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .gallery-item{aspect-ratio:4/5}
+ .hero{gap:28px}.hero-visual{height:390px;min-height:0}
+ .service{min-height:300px}
+}
+@media(max-width:520px){
+ .wrap{width:calc(100% - 30px)}
+ .topbar{height:68px;gap:9px}.brand{font-size:11px;letter-spacing:.08em}.brand-mark{width:34px;height:34px}
+ .language-toggle{gap:5px;padding:8px 2px;font-size:10px}.language-icon{width:16px;height:16px}
+ .nav-cta{padding:10px 11px;font-size:9px;letter-spacing:.03em}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .gallery-item{aspect-ratio:3/4}
+ .hero-visual{height:320px}.about-art{min-height:270px}
+ .service{min-height:265px;padding:20px}
+}
+
 </style>
 </head>
 <body>
-<button class="newyear-banner" id="newYearButton" type="button"><span>VOTRE ADRESSE À N’DJAMENA</span><b>✦</b><span>BONNE ANNÉE 2027</span><b>✦</b><span class="celebrate-cta">CLIQUEZ POUR CÉLÉBRER</span></button>
-<header class="wrap topbar"><div class="brand"><a class="brand-mark" href="#home" aria-label="Fari's Cuts home">F</a><span class="new-year-mark" aria-hidden="true">✦</span><a href="#home">FARI'S CUTS</a></div><nav class="nav"><a href="#services">Services</a><a href="#about">À propos</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav><div class="language-wrap"><button class="language-toggle" id="languageToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language">🌐 <span id="languageCurrent">FR</span> ▾</button><div class="language-menu" id="languageMenu" hidden><button type="button" data-lang="en">English · EN</button><button type="button" data-lang="fr">Français · FR</button><button type="button" data-lang="ar">العربية · AR</button></div></div><a class="nav-cta" href="#booking">Prendre rendez-vous ↗</a></header>
+<header class="wrap topbar"><div class="brand"><a class="brand-mark" href="#home" aria-label="Fari's Cuts home">F</a><button class="new-year-mark" id="newYearButton" type="button" aria-label="Celebrate New Year 2027" title="Bonne année 2027">2027</button><a href="#home">FARI'S CUTS</a></div><nav class="nav"><a href="#services">Services</a><a href="#about">À propos</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav><div class="language-wrap"><button class="language-toggle" id="languageToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><span id="languageCurrent">FR</span><span aria-hidden="true">⌄</span></button><div class="language-menu" id="languageMenu" hidden><button type="button" data-lang="en">English · EN</button><button type="button" data-lang="fr">Français · FR</button><button type="button" data-lang="ar">العربية · AR</button></div></div><a class="nav-cta" href="#booking">Prendre rendez-vous ↗</a></header>
 <main>
 <section class="wrap hero" id="home"><div class="hero-copy"><div class="eyebrow">L'art de la coupe · N'Djamena, Tchad</div><h1>Votre style.<br><span>Notre signature.</span></h1><p>Une coupe nette, une finition soignée et une expérience pensée autour de vous. Entrez avec une idée. Repartez avec du caractère.</p><div class="actions"><a class="btn" href="#booking">Réserver une coupe ↗</a><a class="btn btn-outline" href="#services">Découvrir les services</a></div><div class="hero-note"><div><strong>Précision</strong>Chaque détail compte</div><div><strong>Confiance</strong>Votre style, votre identité</div></div></div><div class="hero-visual"><div class="portrait"></div><div class="visual-index">EST. FARI'S</div><div class="visual-label"><small>Le rendez-vous du style</small><strong>Sharp. Clean. Confident.</strong></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Nos prestations</div><h2 id="services">Le bon style,<br>sans compromis.</h2></div><p>Des essentiels du quotidien aux finitions les plus précises. Contactez-nous pour toute information sur nos prestations.</p></div><div class="services"><article class="service"><span class="service-num">01 / CLASSIC</span><h3>Coupe classique</h3><p>Une coupe propre et équilibrée, adaptée à votre visage et à votre style.</p></article><article class="service"><span class="service-num">02 / FADE</span><h3>Dégradé & fade</h3><p>Des transitions maîtrisées et des contours nets pour une finition précise.</p></article><article class="service"><span class="service-num">03 / BEARD</span><h3>Barbe & contours</h3><p>Taille, définition et entretien pour une allure soignée.</p></article></div></div></section>
 <section class="section" id="about"><div class="wrap about"><div class="about-art"><div class="about-stamp">F.</div></div><div class="about-copy"><div class="eyebrow">L'expérience Fari's</div><h2>Plus qu'une coupe.<br><em>Une présence.</em></h2><p>Chez Fari's Cuts, le style se construit dans les détails : l'écoute, la précision du geste et le soin apporté à chaque finition. Notre objectif est simple : vous aider à vous sentir bien dans votre style.</p><div class="features"><span>Écoute & conseil</span><span>Finitions précises</span><span>Accueil soigné</span></div></div></div></section>
 <section class="section" id="gallery"><div class="wrap"><div class="section-head"><div><div class="eyebrow">L'inspiration</div><h2>Le style parle.</h2></div><p>Découvrez l'univers de la coiffure et des finitions soignées.</p></div><div class="gallery" id="galleryGrid"></div></div></section>
-<section class="section" id="reviews"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Témoignages</div><h2>Votre expérience<br>compte.</h2></div><p>Nous avons hâte de partager ici les véritables avis de nos clients.</p></div><div class="review-placeholder"><span class="review-quote">“</span><p><strong>Les avis de nos clients seront bientôt disponibles.</strong></p><small>Aucun témoignage vérifié n’a encore été fourni.</small></div></div></section>
 <section class="section" id="reviews"><div class="wrap reviews-wrap"><div class="eyebrow" id="reviewsEyebrow">GUEST FEEDBACK</div><h2 id="reviewsTitle">Your experience matters.</h2><p class="reviews-intro" id="reviewsIntro">We look forward to sharing genuine guest feedback here.</p><div class="review-placeholder"><span class="review-quote">“</span><p id="reviewsMessage"><strong>Guest reviews will be added here soon.</strong></p><small id="reviewsNote">No verified testimonials have been supplied yet.</small></div></div></section>\n<section class="section" id="booking"><div class="wrap booking"><div class="booking-copy"><div class="eyebrow">Réservation</div><h2>Votre prochain<br>rendez-vous.</h2><p>Choisissez votre prestation et votre créneau souhaité. Votre demande s'ouvrira dans WhatsApp pour confirmation par l'équipe.</p></div><form class="booking-form" id="bookingForm"><div class="field"><label for="name">Votre nom</label><input id="name" name="name" placeholder="Nom complet" required></div><div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" placeholder="+235 ..." required></div><div class="field"><label for="service">Prestation</label><select id="service" name="service"><option>Coupe classique</option><option>Dégradé & fade</option><option>Barbe & contours</option><option>Coupe + barbe</option></select></div><div class="field"><label for="date">Date souhaitée</label><input id="date" name="date" type="date" required></div><div class="field full"><label for="time">Créneau souhaité</label><select id="time" name="time"><option>Matin</option><option>Après-midi</option><option>Soir</option></select></div><button class="btn" type="submit">Envoyer la demande sur WhatsApp ↗</button></form></div></section>
 <section class="section" id="contact"><div class="wrap contact-row"><div><div class="eyebrow">Nous trouver</div><h2>On se voit bientôt.</h2><p>N'Djamena, Tchad<br>Adresse exacte et horaires à confirmer.</p></div><a class="btn btn-outline" href="#booking">Demander un rendez-vous ↗</a></div></section>
 </main>
@@ -66,8 +100,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const newYearButton=document.getElementById('newYearButton');
 newYearButton.addEventListener('click',function(event){
-  const x=event.clientX || window.innerWidth/2;
-  const y=event.clientY || 22;
+  const rect=newYearButton.getBoundingClientRect();
+  const x=event.clientX || (rect.left+rect.width/2);
+  const y=event.clientY || (rect.top+rect.height/2);
   const symbols=['✦','✧','✨','★','🎉','🥳','✺','❋'];
   for(let i=0;i<56;i++){
     const particle=document.createElement('span');
