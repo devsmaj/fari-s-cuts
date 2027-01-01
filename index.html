@@ -12,6 +12,18 @@
 @media(max-width:800px){.nav{display:none}.hero{grid-template-columns:1fr;gap:35px;padding:65px 0}.hero-visual{height:390px}.section{padding:72px 0}.services{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:35px}.about-art{height:300px}.gallery{grid-template-columns:1fr 1fr}.gallery-item:first-child{grid-column:1/-1}.booking{grid-template-columns:1fr;gap:25px}.contact-row{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.wrap{width:min(var(--max),calc(100% - 32px))}.topbar{height:70px}.nav-cta{padding:11px 13px;font-size:10px}.brand{font-size:12px}.hero{min-height:auto;padding:58px 0}.hero h1{font-size:57px}.hero-visual{height:330px}.hero-note{gap:16px}.services{grid-template-columns:1fr}.service{min-height:185px}.section-head{display:block}.section-head p{margin-top:18px}.gallery{grid-template-columns:1fr 1fr}.gallery-item{height:190px}.booking{padding:24px 18px}.booking-form{grid-template-columns:1fr}.field.full,.booking-form button{grid-column:auto}.footer-inner{flex-direction:column}.mobile-book{display:block;position:fixed;z-index:5;bottom:12px;left:16px;right:16px;box-shadow:0 8px 30px #0009}.footer{padding-bottom:85px}}
 .hero-visual{background:url('https://images.unsplash.com/photo-1686671805337-7d8aa64b965f?auto=format&fit=crop&w=1400&q=85') center 42%/cover no-repeat}.portrait{display:none}.hero-visual:before{z-index:0;background:linear-gradient(0deg,#0b0b0a 0%,transparent 68%),linear-gradient(90deg,#10100f55,transparent)}.visual-label,.visual-index{z-index:1}.about-art{background:url('https://images.unsplash.com/photo-1640301133857-c4bc5789c1bb?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat}.about-art:before,.about-art:after{display:none}.about-stamp{background:linear-gradient(0deg,#10100f99,transparent);font-size:110px}.gallery-item{background-size:cover!important;background-position:center!important}.gallery-item:before{display:none}.gallery-item:nth-child(1){background-image:url('https://images.unsplash.com/photo-1686671805337-7d8aa64b965f?auto=format&fit=crop&w=1000&q=85')}.gallery-item:nth-child(2){background-image:url('https://images.unsplash.com/photo-1640301133857-c4bc5789c1bb?auto=format&fit=crop&w=900&q=85')}.gallery-item:nth-child(3){background-image:url('https://images.unsplash.com/photo-1686671805337-7d8aa64b965f?auto=format&fit=crop&w=900&q=85&sat=-20)'}
+
+/* Service photography: each service has its own barber image. */
+.service{position:relative;isolation:isolate;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center;border-color:#ffffff20;overflow:hidden}
+.service:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#090908 2%,#090908d9 42%,#09090818 100%)}
+.service>*{position:relative}
+.service h3{margin:12px 0 9px;font-size:27px}
+.service p{max-width:280px;color:#e0d9cf}
+.service:nth-child(1){background-image:url('https://images.unsplash.com/photo-1504203095494-1cb6f0ffd7d8?auto=format&fit=crop&w=1000&q=85')}
+.service:nth-child(2){background-image:url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85')}
+.service:nth-child(3){background-image:url('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1000&q=85')}
+@media(max-width:520px){.service{min-height:280px}}
+
 </style>
 </head>
 <body>
