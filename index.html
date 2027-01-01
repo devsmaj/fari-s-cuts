@@ -164,6 +164,129 @@ html{overflow-x:clip}body{overflow-x:clip}.topbar{gap:14px;min-width:0}.brand{mi
 .service:nth-child(1){background-image:linear-gradient(0deg,#090908 0%,#090908c9 42%,#09090808 100%),url('https://mickael-roman.com/images/blog/0004-degrade-tondeuse-profil.webp')!important}
 .service:nth-child(2){background-image:linear-gradient(0deg,#090908 0%,#090908c9 42%,#09090808 100%),url('https://lyko.com/globalassets/magazine/2023-12/vad-ar-taper-fade-experten-svarar/taper-fade-square.png?h=1080&quality=75&w=1080')!important}
 .service:nth-child(3){background-image:linear-gradient(0deg,#090908 0%,#090908c9 42%,#09090808 100%),url('https://goldenhandshairsalon.nl/cdn/shop/files/barber-shaves-side-of-persons-head.webp?v=1710602551&width=1445')!important}
+
+/* 2027 responsive luxury refresh */
+:root{--bg:#0d0d0c;--panel:#171715;--gold:#c9a66b;--cream:#f5f0e7;--muted:#b6afa4}
+html{width:100%;overflow-x:hidden;scroll-padding-top:24px}
+body{width:100%;max-width:100%;overflow-x:hidden}
+img{max-width:100%}
+.topbar{width:min(1240px,calc(100% - 56px));min-height:82px;height:auto;gap:22px;flex-wrap:nowrap}
+.brand{flex:0 0 auto;gap:10px;white-space:nowrap}
+.brand>a:last-of-type{font-size:12px;letter-spacing:.12em}
+.company-name{font-size:8px}
+.nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.2vw,30px);flex:1;min-width:0}
+.nav a{white-space:nowrap;font-size:12px;padding:12px 0}
+.topbar .language-wrap{flex:0 0 auto;margin:0}
+.topbar .language-toggle{min-height:44px;padding:10px 9px!important;font-size:11px}
+.nav-cta{min-height:46px;padding:0 17px;white-space:nowrap;font-size:10px;letter-spacing:.06em}
+.hero{min-height:0;padding-top:clamp(64px,8vw,110px);padding-bottom:clamp(70px,8vw,105px);gap:clamp(30px,5vw,72px)}
+.hero-visual{height:clamp(420px,48vw,620px);border:1px solid #c9a66b35;background-image:linear-gradient(0deg,#0909089c,transparent 55%),url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1500&q=88')!important;background-position:center 42%!important}
+.hero-visual:before{background:linear-gradient(0deg,#090908b8 0%,transparent 68%)}
+.hero h1{font-size:clamp(56px,6.5vw,92px)}
+.section{padding:clamp(72px,8vw,112px) 0}
+.section-head{margin-bottom:36px}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible;margin:0;padding:0}
+.services .service{min-width:0;min-height:390px;padding:190px 26px 26px;flex:initial;scroll-snap-align:initial}
+.service{border:1px solid #ffffff20;background-color:#171614!important;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.service:hover{transform:translateY(-7px);border-color:#c9a66b99;box-shadow:0 20px 50px #0006}
+.service:before{height:220px!important;opacity:1;background-size:cover!important;background-position:center 35%!important}
+.service:nth-child(1):before{background-image:linear-gradient(0deg,#171614 0%,transparent 45%),url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85')!important}
+.service:nth-child(2):before{background-image:linear-gradient(0deg,#171614 0%,transparent 45%),url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85')!important}
+.service:nth-child(3):before{background-image:linear-gradient(0deg,#171614 0%,transparent 45%),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85')!important}
+.service h3{font-size:clamp(22px,2.2vw,28px);margin:18px 0 10px}
+.service p{font-size:13px;line-height:1.8}
+.about{gap:clamp(35px,7vw,100px)}
+.about-art{height:auto;min-height:490px;background-image:linear-gradient(0deg,#0d0d0c66,transparent 55%),url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1200&q=88')!important;background-size:cover!important;background-position:center!important}
+.about-stamp{font-size:clamp(76px,9vw,120px);text-shadow:0 8px 35px #0009}
+.gallery-carousel{position:relative}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);grid-template-columns:none;gap:18px;overflow-x:auto;overflow-y:hidden;padding:0 2px 14px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-inline:contain}
+.gallery::-webkit-scrollbar{display:none}
+.gallery-item{position:relative;min-width:0;aspect-ratio:4/5;height:auto!important;scroll-snap-align:start;overflow:hidden;border:1px solid #ffffff1c;background:#1a1916!important;isolation:isolate}
+.gallery-photo{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s ease;object-fit:cover!important;object-position:center 35%!important}
+.gallery-item:hover .gallery-photo{transform:scale(1.055);filter:brightness(1.08)}
+.gallery-caption{margin:0 13px 13px;padding:9px 11px;font-size:10px;letter-spacing:.06em}
+.gallery-controls{display:flex;align-items:center;gap:15px;margin-top:17px}
+.gallery-arrows{display:flex;gap:8px}
+.gallery-arrow{display:grid;place-items:center;width:42px;height:42px;border:1px solid #c9a66b77;background:transparent;color:var(--cream);font-size:20px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.gallery-arrow:hover{background:var(--gold);color:#111;border-color:var(--gold)}
+.gallery-progress{height:2px;flex:1;background:#ffffff20;overflow:hidden}
+.gallery-progress span{display:block;width:0;height:100%;background:var(--gold);transition:width .18s ease}
+.gallery-count{min-width:46px;color:var(--muted);font-size:10px;letter-spacing:.1em;text-align:right}
+.booking{padding:clamp(24px,4vw,48px);gap:clamp(25px,5vw,60px)}
+.footer{padding:30px 0}
+.footer-inner{align-items:center;gap:16px}
+.footer-inner a{transition:color .2s}
+.footer-inner a:hover{color:var(--gold)}
+.mobile-book{display:none!important}
+.whatsapp-float{position:fixed!important;right:max(20px,env(safe-area-inset-right))!important;bottom:max(20px,env(safe-area-inset-bottom))!important;z-index:10000!important;display:grid!important;place-items:center!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;max-width:48px!important;max-height:48px!important;padding:0!important;border:1px solid #ffffff30!important;border-radius:50%!important;background:#20c765!important;box-shadow:0 8px 24px #0007!important;overflow:hidden!important;animation:none!important}
+.whatsapp-float svg{display:block!important;width:25px!important;height:25px!important;min-width:25px!important;max-width:25px!important;color:#fff!important}
+.whatsapp-float span{display:none!important}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+ .topbar{width:calc(100% - 36px);gap:12px}
+ .brand .company-name,.brand .new-year-mark{display:none!important}
+ .brand>a:last-of-type{font-size:11px}
+ .nav{gap:14px}.nav a{font-size:11px}
+ .nav-cta{padding:0 12px;font-size:9px}
+ .hero{grid-template-columns:1fr 1fr;gap:25px}
+ .hero-visual{height:440px}
+ .services .service{min-height:350px;padding:170px 20px 22px}
+ .service:before{height:195px!important}
+ .about-art{min-height:390px}
+}
+@media(max-width:680px){
+ .wrap{width:calc(100% - 32px)}
+ .topbar{width:calc(100% - 28px);min-height:0;padding:12px 0 9px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+ .brand{order:1;flex:1 1 auto;min-width:0;gap:8px}
+ .brand-mark{width:34px;height:34px;flex:0 0 34px}
+ .brand>a:last-of-type{font-size:10px;letter-spacing:.08em}
+ .topbar .language-wrap{order:2;margin-left:auto}
+ .topbar .language-toggle{min-height:42px;padding:8px 5px!important}
+ .nav-cta{order:3;min-height:42px;padding:0 11px;font-size:9px;letter-spacing:.02em}
+ .nav{order:4;display:flex;flex:0 0 100%;width:100%;justify-content:space-between;gap:8px;padding:5px 0 1px;border-top:1px solid #ffffff14}
+ .nav a{font-size:10px;padding:9px 2px}
+ .hero{display:flex;flex-direction:column;align-items:stretch;gap:25px;padding:48px 0 58px}
+ .hero-copy{max-width:none}
+ .hero h1{font-size:clamp(48px,12.5vw,68px);line-height:1.02;margin:17px 0}
+ .hero p{font-size:14px;line-height:1.8}
+ .actions{gap:9px}
+ .actions .btn{min-height:48px;padding:0 15px;font-size:10px}
+ .hero-note{margin-top:28px;gap:18px}
+ .hero-visual{width:100%;height:clamp(300px,88vw,440px);min-height:0}
+ .section{padding:66px 0}
+ .section-head{display:block;margin-bottom:25px}
+ .section-head p{margin-top:13px}
+ .services{display:flex;overflow-x:auto;overflow-y:hidden;gap:12px;margin:0 -16px;padding:3px 16px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--gold) #ffffff18;overscroll-behavior-inline:contain}
+ .services .service{flex:0 0 min(82vw,340px);min-height:335px;padding:170px 21px 22px;scroll-snap-align:start}
+ .service:before{height:190px!important}
+ .about{display:grid;grid-template-columns:1fr;gap:25px}
+ .about-art{min-height:0;height:clamp(270px,78vw,390px)}
+ .gallery{grid-auto-columns:min(78vw,340px);gap:12px;padding-bottom:12px}
+ .gallery-controls{margin-top:12px}
+ .gallery-arrow{width:40px;height:40px}
+ .booking{grid-template-columns:1fr;padding:23px 17px;gap:20px}
+ .booking-form{grid-template-columns:1fr}
+ .field.full,.booking-form button{grid-column:auto}
+ .footer{padding:24px 0 30px}
+ .footer-inner{align-items:flex-start;flex-direction:column;gap:11px}
+ .whatsapp-float{right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important}
+ .whatsapp-float svg{width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important}
+}
+@media(max-width:380px){
+ .topbar{width:calc(100% - 22px);gap:7px}
+ .brand>a:last-of-type{font-size:9px}
+ .nav-cta{padding:0 8px;font-size:8px}
+ .nav{gap:4px}.nav a{font-size:9px}
+ .hero h1{font-size:clamp(44px,12vw,52px)}
+ .hero-note{gap:12px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .reveal{opacity:1;transform:none;transition:none}
+ .gallery-photo,.service{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -287,15 +410,12 @@ document.getElementById('bookingForm').addEventListener('submit',function(e){e.p
 
 <script>
 const FARI_GALLERY_DEFAULT=[
-{title:"Skin fade · Precision blend",url:"https://mickael-roman.com/images/blog/0004-degrade-tondeuse-profil.webp"},
-{title:"Textured crop · Clean finish",url:"https://images.squarespace-cdn.com/content/v1/68a092708a9e8979fb82dd10/8b47fa35-2292-4feb-b44f-8634e447f025/IMG_6187.jpg"},
-{title:"Taper fade · Modern shape",url:"https://lyko.com/globalassets/magazine/2023-12/vad-ar-taper-fade-experten-svarar/taper-fade-square.png?h=1080&quality=75&w=1080"},
-{title:"Fresh cut · Sharp outline",url:"https://images.fresha.com/locations/location-profile-images/2483193/3931940/aa98f5bc-b2f0-466a-af08-4d5a3333906e-FITBARBERSTUDIO-BG-Plovdiv-Plovdiv-gkHristoBotev-NorthYuzhen-Fresha.jpg?class=venue-gallery-mobile&f_width=3840"},
-{title:"Barber craft · Detail work",url:"https://www.barberstake.com/wp-content/uploads/2025/03/Difference-Between-A-Taper-and-Fade-Haircut.jpg"},
-{title:"Fade finish · Neckline detail",url:"https://images.fresha.com/locations/location-profile-images/2569084/5174423/8564c4e0-d8a1-42b3-b976-c6364f380af4-FadeFactory-GB-England-Morden-Fresha.jpg?class=venue-gallery-mobile&f_width=3840"},
-{title:"Classic style · Refined finish",url:"https://images.fresha.com/locations/location-profile-images/644983/4021248/8a8135f3-fa52-484d-8360-1d6aa0ea0170-Lclassicobarbers-OM-MuscatGovernorate-Seeb-Fresha.jpg?class=venue-gallery-mobile&f_width=3840"},
-{title:"Barber studio · Craft and care",url:"https://www.sector-studios.com/images/about.webp"},
-{title:"Clean fade · Fresh profile",url:"https://goldenhandshairsalon.nl/cdn/shop/files/barber-shaves-side-of-persons-head.webp?v=1710602551&width=1445"}
+{title:"Skin fade · Precision blend",url:"https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=88"},
+{title:"Fresh fade · Textured finish",url:"https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1000&q=88"},
+{title:"The barber experience",url:"https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=88"},
+{title:"Classic cut · Clean profile",url:"https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=1000&q=88"},
+{title:"Precision detailing",url:"https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1000&q=88"},
+{title:"Studio craft · Sharp finish",url:"https://images.unsplash.com/photo-1593702295094-aea63966b5c3?auto=format&fit=crop&w=1000&q=88"}
 ]
 function fariGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function fariGallery(){const g=document.getElementById("galleryGrid");if(!g)return;const a=fariGet("fariGallery",FARI_GALLERY_DEFAULT);g.innerHTML="";a.forEach((x,i)=>{const card=document.createElement("div");card.className="gallery-item";card.setAttribute("role","group");card.setAttribute("aria-label",x.title||"Barber haircut style");const photo=document.createElement("img");photo.className="gallery-photo";photo.src=x.url;photo.alt=x.title||"Barber haircut style";photo.loading="lazy";photo.decoding="async";photo.referrerPolicy="no-referrer";let attempts=0;photo.onerror=function(){this.hidden=true;card.classList.add("gallery-image-failed");};card.appendChild(photo);const caption=document.createElement("span");caption.className="gallery-caption";caption.textContent=x.title||"Haircut style";card.appendChild(caption);g.appendChild(card)})}
