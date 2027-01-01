@@ -157,8 +157,6 @@ function setLanguage(lang){
  const navFr=['Services','À propos','Galerie','Contact'];
  nav.forEach((el,i)=>el.textContent=pick('nav',i,navFr[i]));
  set('.nav-cta',pick('nav',4,'Prendre rendez-vous ↗'));
- const banner=document.querySelectorAll('.newyear-banner span');
- banner[0].textContent=pick('banner',0,'VOTRE ADRESSE À N’DJAMENA');banner[1].textContent=pick('banner',1,'BONNE ANNÉE 2027');banner[2].textContent=pick('banner',2,'CLIQUEZ POUR CÉLÉBRER');
  const hero=document.querySelector('.hero-copy');const h=hero.querySelector('.eyebrow');h.textContent=pick('hero',0,'L’art de la coupe · N’Djamena, Tchad');
  set('.hero h1',pick('hero',1,'Votre style.<br><span>Notre signature.</span>'));set('.hero-copy>p',pick('hero',2,'Une coupe nette, une finition soignée et une expérience pensée autour de vous. Entrez avec une idée. Repartez avec du caractère.'));
  const heroBtns=hero.querySelectorAll('.actions a');heroBtns[0].textContent=pick('hero',3,'Réserver une coupe ↗');heroBtns[1].textContent=pick('hero',4,'Découvrir les services');
