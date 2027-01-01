@@ -549,7 +549,26 @@ document.addEventListener('click',e=>{if(!e.target.closest('.language-wrap')){la
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){languageMenu.hidden=true;languageToggle.setAttribute('aria-expanded','false');languageToggle.focus();}});
 setLanguage(localStorage.getItem('fari-cuts-language')||'fr');
 
-document.getElementById('bookingForm').addEventListener('submit',function(e){e.preventDefault();if(WHATSAPP_NUMBER.includes('X')){alert("La réservation WhatsApp sera activée dès que le vrai numéro de Fari's Cuts sera ajouté.");return;}const d=new FormData(this);const msg="Bonjour Fari's Cuts ! Je souhaite réserver :%0A"+"Nom : "+encodeURIComponent(d.get('name'))+"%0ATéléphone : "+encodeURIComponent(d.get('phone'))+"%0APrestation : "+encodeURIComponent(d.get('service'))+"%0ADate : "+encodeURIComponent(d.get('date'))+"%0ACréneau : "+encodeURIComponent(d.get('time'));window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+msg,"_blank","noopener");});
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.reportValidity())return;
+  if(!/^\\d{8,15}$/.test(WHATSAPP_NUMBER)){
+    alert("Le numéro WhatsApp de Fari's Cuts n'est pas configuré correctement.");
+    return;
+  }
+  const d=new FormData(this);
+  const message=[
+    "Bonjour Fari's Cuts ! Je souhaite réserver :",
+    "Nom : "+d.get('name'),
+    "Téléphone : "+d.get('phone'),
+    "Prestation : "+d.get('service'),
+    "Date : "+d.get('date'),
+    "Créneau : "+d.get('time')
+  ].join("\\n");
+  const whatsappUrl="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+  // Navigate in the same tab: mobile browsers often block window.open from form submits.
+  window.location.assign(whatsappUrl);
+});
 </script>
 
 <script>
