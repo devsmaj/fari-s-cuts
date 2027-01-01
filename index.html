@@ -97,6 +97,17 @@
 .gallery-caption{z-index:2}
 .gallery-image-failed{background:linear-gradient(145deg,#39332a,#171614)!important}
 .gallery-image-failed:before{content:"FARI’S CUTS";display:grid!important;place-items:center;position:absolute;inset:0;color:#c9a66b;font:600 18px 'Playfair Display';letter-spacing:.18em;opacity:.85}
+
+/* Language control: truly inline, borderless, visible globe with subtle motion. */
+.topbar .language-wrap{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;position:relative;margin-left:auto}
+.topbar .language-toggle{appearance:none!important;-webkit-appearance:none!important;display:inline-flex!important;flex-direction:row;align-items:center;justify-content:center;gap:7px;padding:8px 5px!important;margin:0!important;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:var(--cream)!important;font:700 11px 'DM Sans',sans-serif;line-height:1;white-space:nowrap;cursor:pointer}
+.topbar .language-toggle:focus,.topbar .language-toggle:active{border:0!important;outline:0!important;box-shadow:none!important}
+.topbar .language-toggle:focus-visible{outline:1px solid var(--gold)!important;outline-offset:3px!important}
+.topbar .language-icon{display:inline-block!important;visibility:visible!important;opacity:1!important;width:18px!important;height:18px!important;min-width:18px;fill:none!important;stroke:var(--gold)!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),stroke .25s ease}
+.topbar .language-toggle:hover .language-icon{transform:rotate(35deg) scale(1.12);stroke:#f0d19b!important}
+.topbar .language-toggle[aria-expanded="true"] .language-icon{transform:rotate(90deg)}
+.topbar .language-toggle span{display:inline-block;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){.topbar .language-icon{transition:none}.topbar .language-toggle:hover .language-icon{transform:none}}
 </style>
 </head>
 <body>
