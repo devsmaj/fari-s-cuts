@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10100f">
-<meta name="description" content="Fari's Cuts — coiffure masculine, coupes précises et style à N'Djamena, Tchad.">
-<title>Fari's Cuts — Coupe. Précision. Style.</title>
+<meta name="description" content="Sourabourikidi — Fari's Cuts, barber studio in N'Djamena, Chad.">
+<title>Sourabourikidi | Fari's Cuts — Coupe. Précision. Style.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -125,10 +125,30 @@
 .service:nth-child(2):before{background-image:linear-gradient(0deg,#191917,transparent 65%),url("https://fadehaircut.co.uk/wp-content/uploads/2025/07/how-to-do-a-fade-haircut-1.jpg")}
 .service:nth-child(3):before{background-image:linear-gradient(0deg,#191917,transparent 65%),url("https://goldenhandshairsalon.nl/cdn/shop/files/barber-shaves-side-of-persons-head.webp?v=1710602551&width=1445")}
 @media(max-width:520px){.service{padding-top:145px}.service:before{height:122px}}
+
+/* Final brand, image and floating-control corrections */
+.company-name{display:block;margin-left:2px;color:#aaa49a;font-size:8px;font-weight:600;letter-spacing:.18em;white-space:nowrap}
+.brand{flex-wrap:wrap;row-gap:2px}
+.mobile-book{display:none!important}
+.whatsapp-float{right:12px!important;bottom:12px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0!important;border-radius:50%!important;box-shadow:0 3px 12px #0008!important}
+.whatsapp-float svg{width:18px!important;height:18px!important}
+.whatsapp-float span{display:none!important}
+.gallery-item{background:#242019!important}
+.gallery-photo{object-fit:cover!important;object-position:center!important}
+.gallery-image-failed{display:grid;place-items:center}
+.gallery-image-failed:before{content:"FARI’S CUTS";position:absolute;inset:0;display:grid;place-items:center;color:#c9a66b;font:600 16px 'Playfair Display';letter-spacing:.18em}
+.hero-visual{background-image:linear-gradient(0deg,#0b0b0a66,transparent 55%),url('https://images.squarespace-cdn.com/content/v1/68a092708a9e8979fb82dd10/8b47fa35-2292-4feb-b44f-8634e447f025/IMG_6187.jpg')!important}
+.about-art{background-image:url('https://images.fresha.com/locations/location-profile-images/2483193/3931940/aa98f5bc-b2f0-466a-af08-4d5a3333906e-FITBARBERSTUDIO-BG-Plovdiv-Plovdiv-gkHristoBotev-NorthYuzhen-Fresha.jpg?class=venue-gallery-mobile&f_width=3840')!important}
+.service:nth-child(1){background-image:linear-gradient(0deg,#090908 0%,#090908b8 38%,#09090808 100%),url('https://mickael-roman.com/images/blog/0004-degrade-tondeuse-profil.webp')!important}
+.service:nth-child(2){background-image:linear-gradient(0deg,#090908 0%,#090908b8 38%,#09090808 100%),url('https://images.squarespace-cdn.com/content/v1/68a092708a9e8979fb82dd10/8b47fa35-2292-4feb-b44f-8634e447f025/IMG_6187.jpg')!important}
+.service:nth-child(3){background-image:linear-gradient(0deg,#090908 0%,#090908b8 38%,#09090808 100%),url('https://lyko.com/globalassets/magazine/2023-12/vad-ar-taper-fade-experten-svarar/taper-fade-square.png?h=1080&quality=75&w=1080')!important}
+.newyear-toast{position:fixed;left:50%;top:18%;z-index:100001;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:15px 22px;border:1px solid #c9a66b;background:#17140f;color:#f2d7a5;text-align:center;font:700 13px 'DM Sans',sans-serif;letter-spacing:.08em;box-shadow:0 12px 40px #000b;animation:toastPop .35s ease-out both}
+@keyframes toastPop{from{opacity:0;transform:translate(-50%,-12px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:520px){.company-name{font-size:7px}.whatsapp-float{right:10px!important;bottom:10px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}.whatsapp-float svg{width:18px!important;height:18px!important}}
 </style>
 </head>
 <body>
-<header class="wrap topbar"><div class="brand"><a class="brand-mark" href="#home" aria-label="Fari's Cuts home">F</a><button class="new-year-mark" id="newYearButton" type="button" aria-label="Celebrate New Year 2027" title="Bonne année 2027">2027</button><a href="#home">FARI'S CUTS</a></div><nav class="nav"><a href="#services">Services</a><a href="#about">À propos</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav><div class="language-wrap"><button class="language-toggle" id="languageToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language"><span id="languageCurrent">FR</span><span aria-hidden="true">⌄</span></button><div class="language-menu" id="languageMenu" hidden><button type="button" data-lang="en">English · EN</button><button type="button" data-lang="fr">Français · FR</button><button type="button" data-lang="ar">العربية · AR</button></div></div><a class="nav-cta" href="#booking">Prendre rendez-vous ↗</a></header>
+<header class="wrap topbar"><div class="brand"><a class="brand-mark" href="#home" aria-label="Fari's Cuts home">F</a><button class="new-year-mark" id="newYearButton" type="button" aria-label="Celebrate New Year 2027" title="Bonne année 2027">2027</button><a href="#home">FARI'S CUTS</a><small class="company-name">SOURABOURIKIDI</small></div><nav class="nav"><a href="#services">Services</a><a href="#about">À propos</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav><div class="language-wrap"><button class="language-toggle" id="languageToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language"><span id="languageCurrent">FR</span><span aria-hidden="true">⌄</span></button><div class="language-menu" id="languageMenu" hidden><button type="button" data-lang="en">English · EN</button><button type="button" data-lang="fr">Français · FR</button><button type="button" data-lang="ar">العربية · AR</button></div></div><a class="nav-cta" href="#booking">Prendre rendez-vous ↗</a></header>
 <main>
 <section class="wrap hero" id="home"><div class="hero-copy"><div class="eyebrow">L'art de la coupe · N'Djamena, Tchad</div><h1>Votre style.<br><span>Notre signature.</span></h1><p>Une coupe nette, une finition soignée et une expérience pensée autour de vous. Entrez avec une idée. Repartez avec du caractère.</p><div class="actions"><a class="btn" href="#booking">Réserver une coupe ↗</a><a class="btn btn-outline" href="#services">Découvrir les services</a></div><div class="hero-note"><div><strong>Précision</strong>Chaque détail compte</div><div><strong>Confiance</strong>Votre style, votre identité</div></div></div><div class="hero-visual"><div class="portrait"></div><div class="visual-index">EST. FARI'S</div><div class="visual-label"><small>Le rendez-vous du style</small><strong>Sharp. Clean. Confident.</strong></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Nos prestations</div><h2 id="services">Le bon style,<br>sans compromis.</h2></div><p>Des essentiels du quotidien aux finitions les plus précises. Contactez-nous pour toute information sur nos prestations.</p></div><div class="services"><article class="service"><span class="service-num">01 / CLASSIC</span><h3>Coupe classique</h3><p>Une coupe propre et équilibrée, adaptée à votre visage et à votre style.</p></article><article class="service"><span class="service-num">02 / FADE</span><h3>Dégradé & fade</h3><p>Des transitions maîtrisées et des contours nets pour une finition précise.</p></article><article class="service"><span class="service-num">03 / BEARD</span><h3>Barbe & contours</h3><p>Taille, définition et entretien pour une allure soignée.</p></article></div></div></section>
@@ -138,7 +158,7 @@
 <section class="section" id="booking"><div class="wrap booking"><div class="booking-copy"><div class="eyebrow">Réservation</div><h2>Votre prochain<br>rendez-vous.</h2><p>Choisissez votre prestation et votre créneau souhaité. Votre demande s'ouvrira dans WhatsApp pour confirmation par l'équipe.</p></div><form class="booking-form" id="bookingForm"><div class="field"><label for="name">Votre nom</label><input id="name" name="name" placeholder="Nom complet" required></div><div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" placeholder="+235 ..." required></div><div class="field"><label for="service">Prestation</label><select id="service" name="service"><option>Coupe classique</option><option>Dégradé & fade</option><option>Barbe & contours</option><option>Coupe + barbe</option></select></div><div class="field"><label for="date">Date souhaitée</label><input id="date" name="date" type="date" required></div><div class="field full"><label for="time">Créneau souhaité</label><select id="time" name="time"><option>Matin</option><option>Après-midi</option><option>Soir</option></select></div><button class="btn" type="submit">Envoyer la demande sur WhatsApp ↗</button></form></div></section>
 <section class="section" id="contact"><div class="wrap contact-row"><div><div class="eyebrow">Nous trouver</div><h2>On se voit bientôt.</h2><p>N'Djamena, Tchad<br>Adresse exacte et horaires à confirmer.</p></div><a class="btn btn-outline" href="#booking">Demander un rendez-vous ↗</a></div></section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> FARI'S CUTS. Tous droits réservés.</span><span>N'Djamena · Tchad</span><a href="https://devsmaj.github.io/devsmaj/" target="_blank" rel="noopener noreferrer">Développé par DevSmaj ↗</a><a href="#home">Retour en haut ↑</a></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> SOURABOURIKIDI · FARI'S CUTS. Tous droits réservés.</span><span>N'Djamena · Tchad</span><a href="https://devsmaj.github.io/devsmaj/" target="_blank" rel="noopener noreferrer">Développé par DevSmaj ↗</a><a href="#home">Retour en haut ↑</a></div></footer>
 <a class="btn mobile-book" href="#booking">Réserver maintenant ↗</a>
 <a class="whatsapp-float" href="#booking" aria-label="WhatsApp booking — phone number pending" title="WhatsApp · numéro à confirmer"><svg viewBox="0 0 32 32" role="img" aria-label="WhatsApp"><path fill="currentColor" d="M16.04 2.67A13.22 13.22 0 0 0 4.68 22.65L2.8 29.33l6.84-1.8a13.2 13.2 0 1 0 6.4-24.86Zm0 23.98a10.9 10.9 0 0 1-5.56-1.52l-.4-.24-4.06 1.07 1.08-3.96-.26-.41a10.9 10.9 0 1 1 9.2 5.06Zm5.98-8.17c-.33-.16-1.95-.96-2.25-1.07-.3-.11-.52-.16-.74.16-.22.33-.85 1.07-1.04 1.29-.19.22-.38.25-.71.08-.33-.16-1.4-.52-2.67-1.65-.99-.88-1.66-1.96-1.85-2.29-.19-.33-.02-.51.14-.67.15-.15.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.14 1.12-1.14 2.74s1.17 3.18 1.33 3.4c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.22 2.05.13.63-.09 1.95-.8 2.22-1.57.27-.77.27-1.43.19-1.57-.08-.14-.3-.22-.63-.38Z"/></svg><span>WhatsApp</span></a>
 <script>
@@ -148,23 +168,29 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const newYearButton=document.getElementById('newYearButton');
 newYearButton.addEventListener('click',function(event){
   const rect=newYearButton.getBoundingClientRect();
-  const x=event.clientX || (rect.left+rect.width/2);
-  const y=event.clientY || (rect.top+rect.height/2);
+  const x=(Number.isFinite(event.clientX)&&event.clientX>0)?event.clientX:rect.left+rect.width/2;
+  const y=(Number.isFinite(event.clientY)&&event.clientY>0)?event.clientY:rect.top+rect.height/2;
   const symbols=['✦','✧','✨','★','🎉','🥳','✺','❋'];
-  document.querySelectorAll(".newyear-particle").forEach(p=>p.remove());
-  for(let i=0;i<32;i++){
+  document.querySelectorAll('.newyear-particle,.newyear-toast').forEach(p=>p.remove());
+  const toast=document.createElement('div');
+  toast.className='newyear-toast';
+  toast.textContent='✦ BONNE ANNÉE 2027 · HAPPY NEW YEAR ✦';
+  toast.setAttribute('role','status');
+  document.body.appendChild(toast);
+  window.setTimeout(()=>toast.remove(),2600);
+  for(let i=0;i<40;i++){
     const particle=document.createElement('span');
     particle.className='newyear-particle';
     particle.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    particle.style.left=x+'px'; particle.style.top=y+'px';
-    const angle=(Math.PI*2*i/56)+(Math.random()-.5)*.5;
-    const distance=90+Math.random()*210;
+    particle.style.left=x+'px';particle.style.top=y+'px';
+    const angle=(Math.PI*2*i/40)+(Math.random()-.5)*.22;
+    const distance=100+Math.random()*230;
     particle.style.setProperty('--dx',(Math.cos(angle)*distance)+'px');
     particle.style.setProperty('--dy',(Math.sin(angle)*distance)+'px');
     particle.style.setProperty('--spin',(Math.random()*520-260)+'deg');
     document.body.appendChild(particle);
     particle.addEventListener('animationend',()=>particle.remove(),{once:true});
-    window.setTimeout(()=>{if(particle.isConnected)particle.remove();},1600);
+    window.setTimeout(()=>{if(particle.isConnected)particle.remove();},1700);
   }
 });
 
@@ -226,7 +252,7 @@ function setLanguage(lang){
  const bk=document.querySelector('.booking');bk.querySelector('.eyebrow').textContent=pick('booking',0,'Réservation');bk.querySelector('h2').innerHTML=pick('booking',1,'Votre prochain<br>rendez-vous.');bk.querySelector('.booking-copy p').textContent=pick('booking',2,'Choisissez votre prestation et votre créneau souhaité. Votre demande s’ouvrira dans WhatsApp pour confirmation par l’équipe.');
  const labels=bk.querySelectorAll('.field label');const inputPlace=bk.querySelector('#name');labels[0].textContent=pick('booking',3,'Votre nom');inputPlace.placeholder=pick('booking',4,'Nom complet');labels[1].textContent=pick('booking',5,'Téléphone');bk.querySelector('#phone').placeholder=lang==='en'?'+235 ...':(lang==='ar'?'+235 ...':'+235 ...');labels[2].textContent=pick('booking',6,'Prestation');labels[3].textContent=pick('booking',7,'Date souhaitée');const serviceOptions=bk.querySelector('#service').options;const serviceNames=lang==='en'?['Classic haircut','Fade haircut','Beard & line-up','Haircut + beard']:(lang==='ar'?['قصة كلاسيكية','قصة تدريج','اللحية وتحديد الحواف','قصة شعر + لحية']:['Coupe classique','Dégradé & fade','Barbe & contours','Coupe + barbe']);Array.from(serviceOptions).forEach((o,i)=>o.text=serviceNames[i]);labels[4].textContent=pick('booking',8,'Créneau souhaité');const times=bk.querySelector('#time').options;['Matin','Après-midi','Soir'].forEach((v,i)=>times[i].text=pick('booking',9+i,v));bk.querySelector('button[type=submit]').textContent=pick('booking',12,'Envoyer la demande sur WhatsApp ↗');
  const contact=document.querySelector('#contact');contact.querySelector('.eyebrow').textContent=pick('contact',0,'Nous trouver');contact.querySelector('h2').textContent=pick('contact',1,'On se voit bientôt.');contact.querySelector('p').innerHTML=pick('contact',2,'N’Djamena, Tchad<br>Adresse exacte et horaires à confirmer.');contact.querySelector('a').textContent=pick('contact',3,'Demander un rendez-vous ↗');
- const foot=document.querySelector('.footer-inner');foot.querySelector('span').lastChild.textContent=' '+pick('footer',0,'Tous droits réservés.');foot.querySelectorAll('a')[1].textContent=pick('footer',2,'Retour en haut ↑');document.querySelector('.mobile-book').textContent=pick('footer',3,'Réserver maintenant ↗');
+ const foot=document.querySelector('.footer-inner');foot.querySelector('span').lastChild.textContent=' '+pick('footer',0,'Tous droits réservés.');foot.querySelectorAll('a')[1].textContent=pick('footer',2,'Retour en haut ↑');const mobileBook=document.querySelector('.mobile-book');if(mobileBook)mobileBook.textContent=pick('footer',3,'Réserver maintenant ↗');
  const reviewTexts=[pick('reviews',0,'AVIS DES CLIENTS'),pick('reviews',1,'Votre expérience compte.'),pick('reviews',2,'Nous avons hâte de partager ici les véritables avis de nos clients.'),pick('reviews',3,'Les avis des clients seront bientôt publiés ici.'),pick('reviews',4,'Aucun témoignage vérifié ne nous a encore été fourni.')];
  ['reviewsEyebrow','reviewsTitle','reviewsIntro','reviewsMessage','reviewsNote'].forEach((id,i)=>{const el=document.getElementById(id);if(el){if(i===3)el.innerHTML='<strong>'+reviewTexts[i]+'</strong>';else el.textContent=reviewTexts[i]}});
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.dir=lang==='ar'?'rtl':'ltr';languageCurrent.textContent=lang.toUpperCase();languageMenu.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));localStorage.setItem('fari-cuts-language',lang);
@@ -242,19 +268,19 @@ document.getElementById('bookingForm').addEventListener('submit',function(e){e.p
 
 <script>
 const FARI_GALLERY_DEFAULT=[
-{title:"Precision skin fade · Barber at work",url:"https://cortapelosyplanchas.com/blog/wp-content/uploads/2025/07/Errores-comunes-al-hacer-un-degradado1-600x576.jpg"},
-{title:"Classic taper fade · Side profile",url:"https://fadehaircut.co.uk/wp-content/uploads/2025/07/how-to-do-a-fade-haircut-1.jpg"},
-{title:"Fresh fade · Hairline detail",url:"https://images.fresha.com/locations/location-profile-images/644983/4021248/8a8135f3-fa52-484d-8360-1d6aa0ea0170-Lclassicobarbers-OM-MuscatGovernorate-Seeb-Fresha.jpg?class=venue-gallery-mobile&f_width=3840"},
-{title:"Sharp lineup · Modern cut",url:"https://images.squarespace-cdn.com/content/v1/649de4981c1a095d228eef4b/033e17e8-095b-4440-bb29-51e7661e660d/maxresdefault.jpg"},
-{title:"High fade · Clean finish",url:"https://alidabarber.com/static/media/fade.7b88a95f47914023e8ee.jpg"},
-{title:"Clipper detail · Barber craft",url:"https://goldenhandshairsalon.nl/cdn/shop/files/barber-shaves-side-of-persons-head.webp?v=1710602551&width=1445"}
+{title:"Skin fade · Precision blend",url:"https://mickael-roman.com/images/blog/0004-degrade-tondeuse-profil.webp"},
+{title:"Fresh fade · Textured top",url:"https://images.squarespace-cdn.com/content/v1/68a092708a9e8979fb82dd10/8b47fa35-2292-4feb-b44f-8634e447f025/IMG_6187.jpg"},
+{title:"Clipper work · Clean fade",url:"https://lyko.com/globalassets/magazine/2023-12/vad-ar-taper-fade-experten-svarar/taper-fade-square.png?h=1080&quality=75&w=1080"},
+{title:"Low fade · Sharp profile",url:"https://images.fresha.com/locations/location-profile-images/2483193/3931940/aa98f5bc-b2f0-466a-af08-4d5a3333906e-FITBARBERSTUDIO-BG-Plovdiv-Plovdiv-gkHristoBotev-NorthYuzhen-Fresha.jpg?class=venue-gallery-mobile&f_width=3840"},
+{title:"Taper fade · Barber detail",url:"https://www.barberstake.com/wp-content/uploads/2025/03/Difference-Between-A-Taper-and-Fade-Haircut.jpg"},
+{title:"Skin fade · Clean neckline",url:"https://images.fresha.com/locations/location-profile-images/2569084/5174423/8564c4e0-d8a1-42b3-b976-c6364f380af4-FadeFactory-GB-England-Morden-Fresha.jpg?class=venue-gallery-mobile&f_width=3840"}
 ]
 function fariGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function fariGallery(){const g=document.getElementById("galleryGrid");if(!g)return;const a=fariGet("fariGallery",FARI_GALLERY_DEFAULT);g.innerHTML="";a.forEach((x,i)=>{const card=document.createElement("div");card.className="gallery-item";card.setAttribute("role","group");card.setAttribute("aria-label",x.title||"Barber haircut style");const photo=document.createElement("img");photo.className="gallery-photo";photo.src=x.url;photo.alt=x.title||"Barber haircut style";photo.loading="lazy";photo.decoding="async";photo.referrerPolicy="no-referrer";let attempts=0;photo.onerror=function(){if(attempts>=FARI_GALLERY_DEFAULT.length){this.hidden=true;card.classList.add("gallery-image-failed");return;}const next=(i+ ++attempts)%FARI_GALLERY_DEFAULT.length;this.src=FARI_GALLERY_DEFAULT[next].url;};card.appendChild(photo);const caption=document.createElement("span");caption.className="gallery-caption";caption.textContent=x.title||"Haircut style";card.appendChild(caption);g.appendChild(card)})}
+function fariGallery(){const g=document.getElementById("galleryGrid");if(!g)return;const a=fariGet("fariGallery",FARI_GALLERY_DEFAULT);g.innerHTML="";a.forEach((x,i)=>{const card=document.createElement("div");card.className="gallery-item";card.setAttribute("role","group");card.setAttribute("aria-label",x.title||"Barber haircut style");const photo=document.createElement("img");photo.className="gallery-photo";photo.src=x.url;photo.alt=x.title||"Barber haircut style";photo.loading="lazy";photo.decoding="async";photo.referrerPolicy="no-referrer";let attempts=0;photo.onerror=function(){this.hidden=true;card.classList.add("gallery-image-failed");};card.appendChild(photo);const caption=document.createElement("span");caption.className="gallery-caption";caption.textContent=x.title||"Haircut style";card.appendChild(caption);g.appendChild(card)})}
 function fariPrices(){const p=fariGet("fariPrices",["—","—","—"]);document.querySelectorAll(".service").forEach((s,i)=>{let n=s.querySelector(".service-price");if(!n){n=document.createElement("span");n.className="service-price";s.appendChild(n)}n.textContent=p[i]&&p[i]!=="—"?"À partir de "+p[i]:"Tarif sur demande"})}
-if(localStorage.getItem("fariGalleryVersion")!=="6"){
+if(localStorage.getItem("fariGalleryVersion")!=="7"){
  localStorage.setItem("fariGallery",JSON.stringify(FARI_GALLERY_DEFAULT));
- localStorage.setItem("fariGalleryVersion","6");
+ localStorage.setItem("fariGalleryVersion","7");
 }
 fariGallery();fariPrices();
 </script></body></html>
